@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --orvia-obsidian: #07050e;
+  --orvia-midnight-deep: #0e0a1b;
+  --orvia-midnight: #16102b;
+  --orvia-surface: #231845;
+  --orvia-elevated: #32245c;
+  --orvia-lavender: #c4b5fd;
+  --orvia-lavender-soft: #b8a6f0;
+  --orvia-lavender-mist: #f5f3fc;
+  --orvia-violet-glow: #7e64e0;
+  --orvia-violet-deep: #5b4ba8;
+  --orvia-silver: #cfd3de;
+  --orvia-silver-foil: #bfc4cc;
+  --orvia-muted: #8c88a6;
+  --orvia-starlight: #f3d58b;
+  --orvia-copper: #e59f71;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--orvia-obsidian);
+    color: var(--orvia-lavender-mist);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--orvia-obsidian);
+    color: var(--orvia-lavender-mist);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(196, 181, 253, 0.25);
+    color: #ffffff;
+  }
+}
+
+.orvia-lavender-text {
+  background: linear-gradient(115deg, #f5f3fc 0%, #c4b5fd 52%, #a894f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.orvia-titanium-text {
+  background: linear-gradient(180deg, #ffffff 0%, #dcd8ec 58%, #9893b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.orvia-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 20%,
+    rgba(196, 181, 253, 0.2) 50%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent 100%
+  );
+}
+
+/* Smooth continuous light shimmer for luxury CTA & metallic accents */
+@keyframes metallic-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.orvia-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  transition: opacity 0.3s ease;
+}
+
+.orvia-shimmer:hover::after {
+  animation: metallic-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pointer-tracking specular sheen */
+.orvia-spotlight {
+  --mx: 50%;
+  --my: 50%;
+}
+
+.orvia-spotlight::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    480px circle at var(--mx) var(--my),
+    rgba(196, 181, 253, 0.11),
+    rgba(126, 100, 224, 0.03) 42%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 1;
+}
+
+.orvia-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Seamless edge vignette blend for dark studio renders */
+.orvia-plate-mask {
+  mask-image: radial-gradient(
+    ellipse 90% 84% at 50% 50%,
+    #000 58%,
+    rgba(0, 0, 0, 0.65) 82%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 84% at 50% 50%,
+    #000 58%,
+    rgba(0, 0, 0, 0.65) 82%,
+    transparent 100%
+  );
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #07050e;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(196, 181, 253, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 181, 253, 0.45);
+}
